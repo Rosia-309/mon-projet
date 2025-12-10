@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionnaire de recettes</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header>
+            <div class="header-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <div class="header-title">
+                <h1>Gestionnaire de recettes</h1>
+                <p class="subtitle">Gérez et organisez vos recettes préférées</p>
+            </div>
+        </header>
+
+        <!-- Contenu principal -->
+        <main class="main-content">
+            <!-- SECTION GAUCHE : Liste des recettes -->
+            <section class="recipes-section">
+                <h2><i class="fas fa-book"></i> Recettes</h2>
+                
+                <!-- Container pour les recettes -->
+                <div class="recipes-container">
+                    <div class="recipe-grid" id="recipes-list">
+                        <!-- Les recettes seront chargées ici dynamiquement -->
+                        <!-- Aperçu des 4 recettes de base -->
+                        <div class="recipe-card">
+                            <img src="assets/images/pates.png" 
+                                 alt="Pâtes à la bolognaise" class="recipe-image">
+                            <div class="recipe-content">
+                                <h3 class="recipe-title">Pâtes à la bolognaise</h3>
+                                <p class="recipe-description">Des pâtes avec une sauce tomate à la viande</p>
+                                <span class="recipe-category">Plat principal</span>
+                                <div class="recipe-actions">
+                                    <button class="btn-edit">
+                                        <i class="fas fa-edit"></i> Modifier
+                                    </button>
+                                    <button class="btn-delete">
+                                        <i class="fas fa-trash-alt"></i> Supprimer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recipe-card">
+                            <img src="assets/images/salade.png" 
+                                 alt="Salade César" class="recipe-image">
+                            <div class="recipe-content">
+                                <h3 class="recipe-title">Salade César</h3>
+                                <p class="recipe-description">Une salade avec de la laitue, du poulet grillé et du parmesan</p>
+                                <span class="recipe-category">Entrée</span>
+                                <div class="recipe-actions">
+                                    <button class="btn-edit">
+                                        <i class="fas fa-edit"></i> Modifier
+                                    </button>
+                                    <button class="btn-delete">
+                                        <i class="fas fa-trash-alt"></i> Supprimer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recipe-card">
+                            <img src="assets/images/creme.png" 
+                                 alt="Crème brûlée" class="recipe-image">
+                            <div class="recipe-content">
+                                <h3 class="recipe-title">Crème brûlée</h3>
+                                <p class="recipe-description">Une crème aux œufs à la vanille avec une croûte de sucre caramélisé</p>
+                                <span class="recipe-category">Dessert</span>
+                                <div class="recipe-actions">
+                                    <button class="btn-edit">
+                                        <i class="fas fa-edit"></i> Modifier
+                                    </button>
+                                    <button class="btn-delete">
+                                        <i class="fas fa-trash-alt"></i> Supprimer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recipe-card">
+                            <img src="assets/images/tarte.png" 
+                                 alt="Tarte aux pommes" class="recipe-image">
+                            <div class="recipe-content">
+                                <h3 class="recipe-title">Tarte aux pommes</h3>
+                                <p class="recipe-description">Une tarte avec des pommes, cannelle et pâte sablée</p>
+                                <span class="recipe-category">Dessert</span>
+                                <div class="recipe-actions">
+                                    <button class="btn-edit">
+                                        <i class="fas fa-edit"></i> Modifier
+                                    </button>
+                                    <button class="btn-delete">
+                                        <i class="fas fa-trash-alt"></i> Supprimer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION DROITE : Formulaire d'ajout -->
+            <section class="add-section">
+                <h2><i class="fas fa-plus-circle"></i> Ajouter une recette</h2>
+                <form id="add-recipe-form">
+                    <div class="form-group">
+                        <label for="recipe-name">
+                            <i class="fas fa-file-signature"></i> Nom
+                        </label>
+                        <input type="text" id="recipe-name" placeholder="Ex: Pâtes carbonara" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipe-category">
+                            <i class="fas fa-tag"></i> Catégorie
+                        </label>
+                        <select id="recipe-category">
+                            <option value="Plat principal">Plat principal</option>
+                            <option value="Entrée">Entrée</option>
+                            <option value="Dessert">Dessert</option>
+                            <option value="Apéritif">Apéritif</option>
+                            <option value="Boisson">Boisson</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipe-image">
+                            <i class="fas fa-image"></i> URL de l'image (optionnel)
+                        </label>
+                        <input type="text" id="recipe-image" placeholder="https://exemple.com/image.jpg">
+                        <small>Laissez vide pour utiliser une image par défaut</small>
+                    </div>
+
+                    <div class="image-preview-container">
+                        <img id="image-preview" class="image-preview" src="" alt="Aperçu de l'image">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipe-ingredients">
+                            <i class="fas fa-shopping-basket"></i> Ingrédients
+                        </label>
+                        <textarea id="recipe-ingredients" placeholder="Liste des ingrédients séparés par des virgules" required></textarea>
+                        <small>Ex: Pâtes, viande hachée, oignon, tomates</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipe-steps">
+                            <i class="fas fa-list-ol"></i> Étapes
+                        </label>
+                        <textarea id="recipe-steps" placeholder="Décrivez les étapes de préparation" required></textarea>
+                        <small>Numérotez chaque étape</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus-circle"></i> Ajouter la recette
+                    </button>
+                </form>
+
+                <div class="info-note">
+                    <p><i class="fas fa-info-circle"></i> Vous pouvez ajouter, modifier ou supprimer des recettes à tout moment.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal pour modifier -->
+        <div id="edit-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2><i class="fas fa-edit"></i> Modifier la recette</h2>
+                <form id="edit-recipe-form">
+                    <input type="hidden" id="edit-recipe-id">
+                    <div class="form-group">
+                        <label for="edit-recipe-name">Nom</label>
+                        <input type="text" id="edit-recipe-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-recipe-category">Catégorie</label>
+                        <select id="edit-recipe-category">
+                            <option value="Plat principal">Plat principal</option>
+                            <option value="Entrée">Entrée</option>
+                            <option value="Dessert">Dessert</option>
+                            <option value="Apéritif">Apéritif</option>
+                            <option value="Boisson">Boisson</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-recipe-ingredients">Ingrédients</label>
+                        <textarea id="edit-recipe-ingredients" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-recipe-steps">Étapes</label>
+                        <textarea id="edit-recipe-steps" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
